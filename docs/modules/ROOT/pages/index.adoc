@@ -147,4 +147,4 @@ Yes. Runtime changes are automatically saved to a `.goblin-state.json` file in t
 == Requirements
 
 * Java {java-version} or later
-* Quarkus {quarkus-version} or later
+* Quarkus {quarkus-version} or later (Goblin 1.0.x for Quarkus 3.38 and later 3.x versions)

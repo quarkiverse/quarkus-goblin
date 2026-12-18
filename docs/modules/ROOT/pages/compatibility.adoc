@@ -71,12 +71,13 @@ Client-side assaults are implemented as a standard JAX-RS `ClientRequestFilter` 
 
 == Vert.x WebClient
 
-The same client-side assaults apply to outgoing `io.vertx.ext.web.client.WebClient` calls, but Vert.x 4.x exposes no public interceptor hook on `WebClient`. Goblin therefore arms the clients the application creates, without any Goblin call in the application code: in dev and test builds, every `WebClient.create(...)` and `WebClient.wrap(...)` call of the application classes -- the core client or its Mutiny flavour (`io.vertx.mutiny.ext.web.client.WebClient`) -- is rewritten to attach the interceptor to the new client. Clients created by other extensions or third-party libraries (an OIDC token call, for instance) are left alone; the application classes are those of the application module (main and test) and of the other modules of the same build, and only direct calls are seen -- a method reference such as `WebClient::create` is not armed. The interceptor relies on Vert.x's internal `WebClientInternal.addInterceptor` mechanism (the same one used by Vert.x's own `OAuth2WebClient`, `CachingWebClient` and `WebClientSession` decorators); a client that is not backed by it is left untouched. Client-side assaults stay off until you enable their toggles.
+The same client-side assaults apply to outgoing `io.vertx.ext.web.client.WebClient` calls, but Vert.x exposes no public interceptor hook on `WebClient`. Goblin therefore arms the clients the application creates, without any Goblin call in the application code: in dev and test builds, every `WebClient.create(...)` and `WebClient.wrap(...)` call of the application classes -- the core client or its Mutiny flavour (`io.vertx.mutiny.ext.web.client.WebClient`) -- is rewritten to attach the interceptor to the new client. Clients created by other extensions or third-party libraries (an OIDC token call, for instance) are left alone; the application classes are those of the application module (main and test) and of the other modules of the same build, and only direct calls are seen -- a method reference such as `WebClient::create` is not armed. The interceptor relies on Vert.x's internal `WebClientInternal.addInterceptor` mechanism (the same one used by Vert.x's own `OAuth2WebClient`, `CachingWebClient` and `WebClientSession` decorators); a client that is not backed by it is left untouched. Client-side assaults stay off until you enable their toggles.
 
 WARNING: `WebClientInternal`, `HttpContext` and `ClientPhase` live in `io.vertx.ext.web.client.impl` and carry no
-compatibility guarantee. They are the only way to intercept a Vert.x 4 `WebClient` today; `GoblinWebClientTest` pins
-the behaviour, so a Vert.x upgrade that changes them fails the build rather than silently disabling the assaults. The
-integration will move to a public API when Vert.x provides one.
+compatibility guarantee. They are the only way to intercept a Vert.x `WebClient` today; `GoblinWebClientTest` pins
+the behaviour, so a Vert.x upgrade that changes them fails the build rather than silently disabling the assaults. They
+came through the move from Vert.x 4 to Vert.x 5 (Quarkus 4) unchanged. The integration will move to a public API when
+Vert.x provides one.
 
 == Micrometer / Prometheus
 

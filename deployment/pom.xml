@@ -30,6 +30,10 @@
             <groupId>io.quarkus</groupId>
             <artifactId>quarkus-devui-deployment-spi</artifactId>
         </dependency>
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-devjsonrpc-deployment-spi</artifactId>
+        </dependency>
         <!-- build items only: lists the application's JDBC datasources for the DATABASE layer hook -->
         <dependency>
             <groupId>io.quarkus</groupId>

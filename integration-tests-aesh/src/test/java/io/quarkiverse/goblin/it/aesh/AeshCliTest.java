@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import io.quarkus.test.aesh.AeshLauncher;
 import io.quarkus.test.aesh.AeshLauncherImpl;
+import io.quarkus.test.aesh.ExecuteOptions;
 import io.quarkus.test.junit.main.QuarkusMainLauncher;
 import io.quarkus.test.junit.main.QuarkusMainTest;
 
@@ -19,14 +20,14 @@ import io.quarkus.test.junit.main.QuarkusMainTest;
 @QuarkusMainTest
 class AeshCliTest {
 
-    private static final Duration TIMEOUT = Duration.ofSeconds(15);
+    private static final ExecuteOptions OPTIONS = ExecuteOptions.defaults().timeout(Duration.ofSeconds(15));
 
     @Test
     void dispatchesACommandCallingAServiceBean(QuarkusMainLauncher launcher) {
         AeshLauncher aesh = new AeshLauncherImpl(launcher);
         aesh.launch();
         try {
-            String output = aesh.executeCommand("hello goblin", TIMEOUT);
+            String output = aesh.execute("hello goblin", OPTIONS);
             assertTrue(output.contains("hello goblin"), output);
         } finally {
             aesh.exit();
@@ -38,7 +39,7 @@ class AeshCliTest {
         AeshLauncher aesh = new AeshLauncherImpl(launcher);
         aesh.launch();
         try {
-            String output = aesh.executeCommand("query", TIMEOUT);
+            String output = aesh.execute("query", OPTIONS);
             assertTrue(output.contains("answer 42"), output);
         } finally {
             aesh.exit();

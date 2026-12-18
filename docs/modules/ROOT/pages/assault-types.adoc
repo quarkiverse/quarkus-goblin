@@ -229,7 +229,7 @@ A JAX-RS `ClientRequestFilter` is registered globally and intercepts every outbo
 
 === Vert.x WebClient
 
-Vert.x 4.x exposes no public request-interceptor hook on `WebClient`, so Goblin arms the clients the application creates: in dev and test builds, every `WebClient.create(...)` and `WebClient.wrap(...)` call of the application classes -- core or Mutiny -- is rewritten to attach Goblin's interceptor to the new client. There is nothing to write in the application:
+Vert.x exposes no public request-interceptor hook on `WebClient`, so Goblin arms the clients the application creates: in dev and test builds, every `WebClient.create(...)` and `WebClient.wrap(...)` call of the application classes -- core or Mutiny -- is rewritten to attach Goblin's interceptor to the new client. There is nothing to write in the application:
 
 [source,java]
 ----
