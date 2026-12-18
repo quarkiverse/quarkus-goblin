@@ -10,7 +10,7 @@ include::../partials/attributes.adoc[]
 |Version |Date
 
 |2.0.0
-|Unreleased
+|2026-12-18
 |===
 
 === 2.0.0
