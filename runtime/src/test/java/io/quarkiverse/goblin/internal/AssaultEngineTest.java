@@ -555,12 +555,13 @@ class AssaultEngineTest {
 
         @Override
         public <U extends AssaultObserver> Instance<U> select(Class<U> subtype, Annotation... qualifiers) {
-            return (Instance<U>) (Instance<?>) FakeInstance.this;
+            // the engine only iterates over its observers: a typed lookup is never part of the contract under test
+            throw new UnsupportedOperationException("typed select is not supported by this fake");
         }
 
         @Override
         public <U extends AssaultObserver> Instance<U> select(TypeLiteral<U> subtype, Annotation... qualifiers) {
-            return (Instance<U>) (Instance<?>) FakeInstance.this;
+            throw new UnsupportedOperationException("typed select is not supported by this fake");
         }
 
         @Override
@@ -584,7 +585,7 @@ class AssaultEngineTest {
 
         @Override
         public Iterable<Instance.Handle<AssaultObserver>> handles() {
-            return (Iterable<Instance.Handle<AssaultObserver>>) (Iterable<?>) observers.stream().map(FakeHandle::new).toList();
+            return observers.stream().<Instance.Handle<AssaultObserver>> map(FakeHandle::new).toList();
         }
 
         @Override

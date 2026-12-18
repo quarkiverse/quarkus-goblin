@@ -2,7 +2,7 @@
 
 > Chaos engineering extension for Quarkus -- inject latency, exceptions, HTTP failures, and dependency degradation into your running application.
 
-Current status: **stable** (v1.0.1 released)
+Current status: **stable** (v1.0.2 released)
 
 ---
 
@@ -132,6 +132,13 @@ Current status: **stable** (v1.0.1 released)
 
 - [x] **Aesh CLI tests broken by the extension** ([#95](https://github.com/quarkiverse/quarkus-goblin/issues/95))
   Adding Goblin made every `@QuarkusMainTest` driving an Aesh CLI time out: the service-assault binding turned each command into an ArC subclass without `@CommandDefinition`, which Aesh refuses, so the console never started. Aesh command classes are now never decorated, like the other entry points (JAX-RS resources, reactive routes).
+
+---
+
+## v2.0.0 -- Quarkus 4
+
+- [x] **Migrate to Quarkus 4**
+  Build against Quarkus 4.0 (Vert.x 5, SmallRye Reactive Messaging 5), which becomes the minimum version; the 1.0.x line stays the one for Quarkus 3.x. Vert.x 5 drops the callback variants of `HttpServerResponse.end(...)`, so the response body assault of reactive routes only rewrites the `Future`-returning ones. The `WebClientInternal` interception the WebClient assaults rely on carries over unchanged, as `GoblinWebClientTest` confirms. The APIs Quarkus 4 deprecates for removal are replaced: the Dev UI JSON-RPC service is registered with `io.quarkus.devjsonrpc.spi.JsonRPCProvidersBuildItem`, and the integration tests use the `smallrye-testing` messaging connector and `AeshLauncher.execute(String, ExecuteOptions)`.
 
 ---
 

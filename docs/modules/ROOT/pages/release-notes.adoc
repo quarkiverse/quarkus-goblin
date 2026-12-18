@@ -2,6 +2,29 @@
 
 include::../partials/attributes.adoc[]
 
+[[version-2-0]]
+== 2.0.x
+
+[cols="1,1"]
+|===
+|Version |Date
+
+|2.0.0
+|Unreleased
+|===
+
+=== 2.0.0
+
+==== Breaking changes
+
+* Goblin requires Quarkus 4.0 or later, and therefore Vert.x 5. Stay on the 1.0.x line for an application still on Quarkus 3.x: 2.0.0 brings no other change in behaviour, configuration or public API.
+
+==== Improvements
+
+* The response body assault of reactive routes follows the Vert.x 5 `HttpServerResponse`, whose `end(...)` methods all return a `Future`: the callback variants it also rewrote are gone from Vert.x.
+* The Vert.x `WebClient` assaults keep relying on Vert.x's internal `WebClientInternal` interceptor mechanism, unchanged in Vert.x 5 (see xref:compatibility.adoc#_vert_x_webclient[Compatibility]).
+* No API that Quarkus 4 deprecates for removal is used any more: the Dev UI JSON-RPC service is registered through the Dev JSON-RPC SPI (`io.quarkus.devjsonrpc.spi.JsonRPCProvidersBuildItem`).
+
 [[version-1-0]]
 == 1.0.x
 

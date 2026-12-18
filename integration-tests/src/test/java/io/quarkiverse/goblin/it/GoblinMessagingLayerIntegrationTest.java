@@ -5,16 +5,16 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 
-import jakarta.enterprise.inject.Any;
 import jakarta.inject.Inject;
 
+import org.eclipse.microprofile.reactive.messaging.spi.Connector;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import io.quarkiverse.goblin.*;
 import io.quarkus.test.junit.QuarkusTest;
-import io.smallrye.reactive.messaging.memory.InMemoryConnector;
+import io.smallrye.reactive.messaging.memory.TestingConnector;
 
 /**
  * Exercises the MESSAGING layer (issue #54, phase 3): each consumed message is its own pseudo-request, faulted at the
@@ -32,8 +32,8 @@ public class GoblinMessagingLayerIntegrationTest {
     SampleConsumer consumer;
 
     @Inject
-    @Any
-    InMemoryConnector connector;
+    @Connector(TestingConnector.CONNECTOR)
+    TestingConnector connector;
 
     @BeforeEach
     void resetState() {
@@ -62,7 +62,7 @@ public class GoblinMessagingLayerIntegrationTest {
     public void messagingExceptionNacksTheMessageBeforeTheConsumerRuns() {
         engine.getMutableConfig().setExceptionEnabled(true);
 
-        connector.source("orders").send("order-1");
+        connector.incoming("orders").deliver("order-1");
 
         awaitCondition(() -> engine.getHistory().stream().anyMatch(record -> ORDERS_CONSUMER.equals(record.method())));
         assertEquals("exception", engine.getHistory().getFirst().type());
@@ -74,7 +74,7 @@ public class GoblinMessagingLayerIntegrationTest {
     public void messagingLatencyDelaysTheConsumer() {
         engine.getMutableConfig().setLatencyEnabled(true);
 
-        connector.source("orders").send("order-2");
+        connector.incoming("orders").deliver("order-2");
 
         awaitCondition(() -> consumer.processed().contains("order-2"));
         AssaultEngine.AssaultRecord latency = engine.getHistory().stream()
@@ -92,7 +92,7 @@ public class GoblinMessagingLayerIntegrationTest {
         cfg.setExceptionEnabled(true);
         cfg.setLayers(List.of(ChaosLayer.DATABASE, ChaosLayer.MESSAGING));
 
-        connector.source("audits").send("audit-1");
+        connector.incoming("audits").deliver("audit-1");
 
         awaitCondition(() -> engine.getHistory().stream()
                 .anyMatch(record -> "Database <default> connection".equals(record.method())));
@@ -107,7 +107,7 @@ public class GoblinMessagingLayerIntegrationTest {
         cfg.setExceptionEnabled(true);
         cfg.setLayers(List.of(ChaosLayer.HTTP_IN));
 
-        connector.source("orders").send("order-3");
+        connector.incoming("orders").deliver("order-3");
 
         awaitCondition(() -> consumer.processed().contains("order-3"));
         assertTrue(engine.getHistory().isEmpty(), "got: " + engine.getHistory());
@@ -125,7 +125,7 @@ public class GoblinMessagingLayerIntegrationTest {
         cfg.setLayers(List.of(ChaosLayer.HTTP_IN));
         engine.clearHistory();
 
-        connector.source("orders").send("order-4");
+        connector.incoming("orders").deliver("order-4");
 
         awaitCondition(() -> consumer.processed().contains("order-4"));
         assertTrue(engine.getHistory().isEmpty(),

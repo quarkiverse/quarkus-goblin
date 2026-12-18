@@ -1,7 +1,7 @@
 # quarkus-goblin
 
 [![Java](https://img.shields.io/badge/Java-25+-ED8B00?logo=openjdk&logoColor=white)](https://openjdk.org/)
-[![Quarkus](https://img.shields.io/badge/Quarkus-3.38+-4695EB?logo=quarkus&logoColor=white)](https://quarkus.io/)
+[![Quarkus](https://img.shields.io/badge/Quarkus-4.0+-4695EB?logo=quarkus&logoColor=white)](https://quarkus.io/)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Status](https://img.shields.io/badge/status-stable-brightgreen)]()
 [![Build](https://github.com/quarkiverse/quarkus-goblin/actions/workflows/build.yml/badge.svg)](https://github.com/quarkiverse/quarkus-goblin/actions/workflows/build.yml)
@@ -224,7 +224,7 @@ The badge color follows the coverage: `brightgreen` >= 90%, `green` >= 80%, `yel
 ## Requirements
 
 - Java 25+
-- Quarkus 3.38+
+- Quarkus 4.0+ (Goblin 1.0.x for Quarkus 3.38+)
 
 ## License
 

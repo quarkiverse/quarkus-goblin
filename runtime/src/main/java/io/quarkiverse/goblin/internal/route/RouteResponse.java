@@ -16,7 +16,6 @@ import io.quarkiverse.goblin.internal.AssaultEngineImpl;
 import io.quarkiverse.goblin.internal.MutableAssaultConfigImpl;
 import io.quarkiverse.goblin.internal.assault.ResponseBodyTransformer;
 import io.quarkiverse.goblin.internal.assault.ResponseHeaderTransformer;
-import io.vertx.core.Handler;
 import io.vertx.core.buffer.Buffer;
 import io.vertx.core.http.HttpServerResponse;
 import io.vertx.ext.web.RoutingContext;
@@ -173,7 +172,6 @@ final class RouteResponse {
             return result == response ? self : result;
         }
 
-        @SuppressWarnings("unchecked")
         private Object end(Object[] args) {
             byte[] body;
             if (args[0] instanceof Buffer buffer) {
@@ -191,12 +189,8 @@ final class RouteResponse {
             LOG.debugf("Goblin: response body %s on reactive route %s (Content-Length %d, actual %d bytes)",
                     mode.name().toLowerCase(), description, declared, transformed.length);
             engine.recordAssault(AssaultType.RESPONSE_BODY, description, "response-body-" + mode.name().toLowerCase());
-            Buffer payload = Buffer.buffer(transformed);
-            if (args[args.length - 1] instanceof Handler<?> callback) {
-                response.end(payload, (Handler) callback);
-                return null;
-            }
-            return response.end(payload);
+            // Vert.x 5 only offers the Future-returning end(...) variants: no completion handler to forward
+            return response.end(Buffer.buffer(transformed));
         }
 
         private int declaredLength(byte[] body) {

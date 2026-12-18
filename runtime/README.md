@@ -59,7 +59,7 @@ It only runs when the `HTTP_OUT` layer is armed. When enabled it applies latency
 leaves the application -- the remote service is never reached for exception assaults. History records use the
 `REST-Client <METHOD> <URI>` method format.
 
-Outgoing Vert.x `WebClient` calls are handled by the static utility `GoblinWebClient`, in the same package. Vert.x 4.x
+Outgoing Vert.x `WebClient` calls are handled by the static utility `GoblinWebClient`, in the same package. Vert.x
 exposes no public interceptor hook on `WebClient`, so in dev and test builds the deployment module rewrites every
 `WebClient.create(...)` / `WebClient.wrap(...)` call of the application classes to hand the new client to
 `internal.WebClientArming.arm(...)`, which calls `GoblinWebClient.enable(...)`. The utility casts to Vert.x's internal
